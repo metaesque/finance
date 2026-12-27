@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metafin Ledger, Tax Rollups &amp; 50-Year Monte Carlo Portal</title>
+<link rel="stylesheet" href="styles.css">
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1 class="brand-title">Metafin</h1>
+      <span class="brand-sub">Double-Entry Ledger, CRA/IRS Tax Worksheets &amp; 50-Year Monte Carlo</span>
+    </div>
+    <div class="auth-bar">
+      <span id="role-badge" class="badge">role: public</span>
+      <input id="token-input" type="password" placeholder="Optional session or preview token" aria-label="Session or preview token">
+      <button id="apply-token-btn" type="button" class="btn btn-secondary">Apply Token</button>
+      <button id="refresh-btn" type="button" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="Metafin sections">
+    <button type="button" class="tab-btn active" data-tab="sim-panel">50-Year Monte Carlo</button>
+    <button type="button" class="tab-btn" data-tab="pnl-panel">P&amp;L Summary (CAD / USD)</button>
+    <button type="button" class="tab-btn" data-tab="tax-panel">CRA T2125 &amp; IRS Schedule C</button>
+    <button type="button" class="tab-btn" data-tab="ledger-panel">Double-Entry Ledger</button>
+  </nav>
+
+  <main class="container">
+    <div id="status-banner" class="status-banner" role="status">Initializing Metafin portal...</div>
+
+    <section id="sim-panel" class="panel active">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Simulation Parameters</h2>
+          <form id="sim-form" class="form-grid">
+            <div class="field">
+              <span class="field-caption">Currency</span>
+              <select id="sim-currency" aria-label="Currency">
+                <option value="CAD">CAD</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-caption">Current Age</span>
+              <input id="sim-cur-age" type="number" min="18" max="95" value="45" aria-label="Current Age">
+            </div>
+            <div class="field">
+              <span class="field-caption">Retirement Age</span>
+              <input id="sim-ret-age" type="number" min="18" max="105" value="60" aria-label="Retirement Age">
+            </div>
+            <div class="field">
+              <span class="field-caption">Horizon (Years)</span>
+              <input id="sim-horizon" type="number" min="10" max="80" value="50" aria-label="Horizon Years">
+            </div>
+            <div class="field">
+              <span class="field-caption">Taxable Brokerage ($)</span>
+              <input id="sim-taxable" type="number" min="0" step="1000" value="250000" aria-label="Taxable Brokerage">
+            </div>
+            <div class="field">
+              <span class="field-caption">Tax-Deferred RRSP / 401k ($)</span>
+              <input id="sim-deferred" type="number" min="0" step="1000" value="450000" aria-label="Tax-Deferred Balance">
+            </div>
+            <div class="field">
+              <span class="field-caption">Tax-Free TFSA / Roth ($)</span>
+              <input id="sim-taxfree" type="number" min="0" step="1000" value="150000" aria-label="Tax-Free Balance">
+            </div>
+            <div class="field">
+              <span class="field-caption">Annual Savings ($)</span>
+              <input id="sim-contrib" type="number" min="0" step="500" value="30000" aria-label="Annual Savings">
+            </div>
+            <div class="field">
+              <span class="field-caption">Annual Retirement Spend ($)</span>
+              <input id="sim-withdraw" type="number" min="0" step="500" value="65000" aria-label="Annual Retirement Spend">
+            </div>
+            <div class="field">
+              <span class="field-caption">Mean Return (%)</span>
+              <input id="sim-return" type="number" step="0.1" value="6.8" aria-label="Mean Return Percent">
+            </div>
+            <div class="field">
+              <span class="field-caption">Mean Inflation (%)</span>
+              <input id="sim-inflation" type="number" step="0.1" value="2.4" aria-label="Mean Inflation Percent">
+            </div>
+            <div class="field">
+              <span class="field-caption">Random Seed</span>
+              <input id="sim-seed" type="number" value="20261206" aria-label="Random Seed">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">Run 500-Path Trajectory</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>50-Year Real Purchasing-Power Fan Chart (P10 / P50 / P90)</h2>
+          <div id="sim-kpis" class="kpi-row"></div>
+          <div class="chart-wrap">
+            <svg id="fan-chart" viewBox="0 0 720 320" role="img" aria-label="50-year Monte Carlo fan chart"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pnl-panel" class="panel">
+      <div class="card">
+        <h2>Accountant P&amp;L Worksheet Exports (Advisor, Family &amp; Root Roles)</h2>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary export-btn" data-export="pnl_cad.csv">Export CAD P&amp;L CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="pnl_usd.csv">Export USD P&amp;L CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="accountant_pack.html">Printable HTML5 CPA Pack</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="accountant_pack.md">Export Markdown Pack</button>
+        </div>
+      </div>
+      <div id="pnl-cards" class="grid-two"></div>
+    </section>
+
+    <section id="tax-panel" class="panel">
+      <div class="card">
+        <h2>1-Click Statutory Tax Worksheet Downloads (Advisor, Family &amp; Root Roles)</h2>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary export-btn" data-export="cra_t2125.csv">Export CRA T2125 / GIFI CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="irs_schedule_c.csv">Export IRS Schedule C CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="accountant_pack.html">Download Printable HTML5 Pack</button>
+        </div>
+      </div>
+      <div class="grid-two">
+        <div class="card">
+          <h2>Canada CRA Form T2125 / Corporate GIFI S125 (CAD)</h2>
+          <div id="cra-recon" class="kpi-row"></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Line / GIFI</th>
+                <th>Description</th>
+                <th>Gross</th>
+                <th>Allowable</th>
+                <th>Add-Back</th>
+              </tr>
+            </thead>
+            <tbody id="cra-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>US IRS Form 1040 Schedule C (USD)</h2>
+          <div id="irs-recon" class="kpi-row"></div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sched C Line</th>
+                <th>Description</th>
+                <th>Gross</th>
+                <th>Allowable</th>
+                <th>Add-Back</th>
+              </tr>
+            </thead>
+            <tbody id="irs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger-panel" class="panel">
+      <div class="card">
+        <h2>Balanced Double-Entry Journal (Family &amp; Root Roles)</h2>
+        <div class="form-actions">
+          <button id="reconcile-transfers-btn" type="button" class="btn">Reconcile Cross-Account Transfers (Root)</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="trial_balance_cad.csv">Export CAD Trial Balance CSV</button>
+          <button type="button" class="btn btn-secondary export-btn" data-export="trial_balance_usd.csv">Export USD Trial Balance CSV</button>
+        </div>
+        <p id="ledger-notice" class="muted"></p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Entity</th>
+              <th>Currency</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Postings</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

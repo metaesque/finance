@@ -1,0 +1,54 @@
+# Byte-compiled caches and Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor, OS, and Mode B temporary files
+.DS_Store
+*.bak
+*.tmp
+*.done
+*.partial
+*.quarantined
+*~
+
+# Local secrets and environment overrides
+*.env
+.env*
+
+# Default-deny runtime ledgers, personal statements, receipts, reports, and portals
+data/.trash/
+data/ledger/
+data/portal/
+data/reports/
+data/published*/
+data/*
+!data/.gitignore
+!data/demo/
+data/demo/*
+!data/demo/*.csv
+
+# Cloud Build staging and generated workspace bundles
+.build_stage/
+_cloud_build_stage/
+.trash/
+finance_bundle.txt
+finance_bundle_all.txt
+finance_data.txt
+
+# Option-B Local Shadow & Stage-4 OPSEC Rules
+data/local
+data/local/
+
+# Stage-7B Standalone Monorepo-Parity Rules
+*_bundle.txt
+*_bundle_all.txt
+*_data.txt
+*_pack.txt
+*.prev
+*.prev.json
+.#*
+\#*#

@@ -1,0 +1,7 @@
+# Default-deny private bank/tax statements, receipts, CSV/OFX/QFX/PDF/JSONL
+# drops, ledgers, reports, and staged portals ahead of Apache-2.0 extraction.
+*
+!.gitignore
+!demo/
+demo/*
+!demo/*.csv
